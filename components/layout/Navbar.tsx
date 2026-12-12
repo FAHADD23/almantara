@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu } from 'lucide-react';
@@ -16,9 +16,32 @@ const NAV_LINKS = [
 export function Navbar() {
   const pathname = usePathname();
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [visible, setVisible] = useState(true);
+  const lastScrollY = useRef(0);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const currentY = window.scrollY;
+      if (currentY < 60) {
+        setVisible(true);
+      } else if (currentY > lastScrollY.current + 6) {
+        setVisible(false);
+      } else if (currentY < lastScrollY.current - 6) {
+        setVisible(true);
+      }
+      lastScrollY.current = currentY;
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/10 bg-primary text-white shadow-sm">
+    <header
+      className={`sticky top-0 z-40 border-b border-white/15 bg-primary/80 text-white shadow-lg shadow-primary/10 backdrop-blur-md transition-transform duration-300 ease-out ${
+        visible || drawerOpen ? 'translate-y-0' : '-translate-y-full'
+      }`}
+    >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link href="/" className="group flex items-center gap-3">
           <AlmantaraLogo className="h-9 w-9" />

@@ -10,6 +10,8 @@ import {
   Upload,
   ShieldCheck,
   Loader2,
+  MessageCircle,
+  ExternalLink,
 } from 'lucide-react';
 import {
   alumniRegistrationSchema,
@@ -165,7 +167,7 @@ export function MultiStepRegistration() {
 
   if (submittedName) {
     return (
-      <Card className="mx-auto max-w-2xl border-secondary/30 bg-surface p-8 text-center">
+      <Card className="mx-auto max-w-2xl animate-scale-in border-secondary/30 bg-surface p-6 text-center sm:p-8">
         <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-secondary/15 text-secondary">
           <CheckCircle2 className="h-8 w-8" />
         </div>
@@ -174,19 +176,40 @@ export function MultiStepRegistration() {
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-text-muted">
           Terima kasih, <strong className="text-text-main">{submittedName}</strong>.
-          Data Anda kini berstatus <span className="font-semibold text-primary">pending</span> dan
-          sedang menunggu verifikasi dari Koordinator Angkatan ALMANTARA agar
-          segera tampil di direktori resmi.
+          Data Anda telah tersimpan dengan status{' '}
+          <span className="font-semibold text-primary">pending</span> dan sedang
+          menunggu verifikasi dari Koordinator Angkatan ALMANTARA.
         </p>
+
+        <div className="mt-6 rounded-2xl border border-secondary/25 bg-white p-5 shadow-sm">
+          <p className="text-sm font-semibold text-primary">
+            Langkah Selanjutnya: Gabung Grup WhatsApp Resmi
+          </p>
+          <p className="mt-1 text-xs leading-relaxed text-text-muted">
+            Silakan bergabung ke grup WhatsApp alumni ALMANTARA MAN 5 Jakarta
+            untuk informasi reuni, koordinasi angkatan, dan silaturahmi.
+          </p>
+          <a
+            href="https://chat.whatsapp.com/DTBfMnP77uRGM3VHk09Kc1"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#184C2C] px-5 py-3 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#123b22] active:scale-[0.98] sm:w-auto"
+          >
+            <MessageCircle className="h-4 w-4 text-accent" />
+            Masuk Grup WhatsApp ALMANTARA
+            <ExternalLink className="h-3.5 w-3.5 opacity-80" />
+          </a>
+        </div>
+
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <Button
             type="button"
-            variant="primary"
+            variant="accent"
             onClick={() => {
-              window.location.href = '/direktori';
+              window.location.href = '/agenda';
             }}
           >
-            Lihat Direktori Alumni
+            Lihat Informasi Terbaru
           </Button>
           <Button
             type="button"

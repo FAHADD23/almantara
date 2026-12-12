@@ -8,9 +8,9 @@ import { Badge } from '@/components/ui/Badge';
 import { Card } from '@/components/ui/Card';
 
 export const metadata: Metadata = {
-  title: 'Agenda & Kabar',
+  title: 'Informasi',
   description:
-    'Papan pengumuman resmi, agenda reuni angkatan, peluang karier, dan kabar sosial ALMANTARA MAN 5 Jakarta.',
+    'Papan informasi resmi, agenda reuni angkatan, peluang karier, dan kabar sosial ALMANTARA MAN 5 Jakarta.',
 };
 
 export const dynamic = 'force-dynamic';
@@ -32,10 +32,10 @@ export default async function AgendaPage() {
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
       <div className="mb-8">
         <span className="text-xs font-semibold uppercase tracking-wider text-secondary">
-          Papan Pengumuman Resmi
+          Papan Informasi Resmi
         </span>
         <h1 className="mt-1 font-display text-3xl font-bold text-primary sm:text-4xl">
-          Agenda Reuni &amp; Kabar Madrasah
+          Informasi &amp; Agenda ALMANTARA
         </h1>
         <p className="mt-2 max-w-2xl text-sm text-text-muted sm:text-base">
           Informasi resmi kegiatan reuni, musyawarah ikatan alumni, peluang

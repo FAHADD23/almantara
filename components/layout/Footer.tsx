@@ -32,23 +32,18 @@ export function Footer() {
             </h3>
             <ul className="mt-3 space-y-2 text-sm text-white/85">
               <li>
-                <Link href="/direktori" className="hover:text-accent">
-                  Direktori Alumni Terverifikasi
+                <Link href="/" className="hover:text-accent">
+                  Beranda
                 </Link>
               </li>
               <li>
                 <Link href="/pendataan" className="hover:text-accent">
-                  Formulir Pendataan Alumni
-                </Link>
-              </li>
-              <li>
-                <Link href="/mentoring" className="hover:text-accent">
-                  Pojok Mentoring Studi &amp; Karir
+                  Pendataan Alumni
                 </Link>
               </li>
               <li>
                 <Link href="/agenda" className="hover:text-accent">
-                  Agenda Reuni &amp; Kabar Madrasah
+                  Informasi &amp; Agenda
                 </Link>
               </li>
             </ul>

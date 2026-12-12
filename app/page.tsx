@@ -10,7 +10,6 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { fetchPublicStats } from '@/lib/supabase/data';
-import { QuickSearchBar } from '@/components/home/QuickSearchBar';
 import { MemoryArchiveBanner } from '@/components/home/MemoryArchiveBanner';
 import { Card } from '@/components/ui/Card';
 
@@ -56,29 +55,29 @@ export default async function HomePage() {
   const pillars = [
     {
       number: '01',
-      title: 'Direktori & Jejaring Terverifikasi',
+      title: 'Pendataan Alumni Terpadu',
       description:
-        'Menemukan teman seangkatan, menelusuri jejaring lintas generasi, dan memperluas relasi profesional dengan perlindungan privasi bertingkat.',
-      href: '/direktori',
-      cta: 'Telusuri Direktori',
+        'Menghimpun basis data resmi alumni MAN 5 Jakarta lintas angkatan secara akurat, ringkas, dan dengan perlindungan privasi bertingkat.',
+      href: '/pendataan',
+      cta: 'Isi Pendataan Alumni',
       icon: ShieldCheck,
     },
     {
       number: '02',
-      title: 'Agenda & Reuni Berkala',
+      title: 'Informasi & Agenda Berkala',
       description:
         'Pusat informasi pertemuan angkatan, musyawarah ikatan, kabar terbaru madrasah, serta silaturahmi akbar keluarga besar MAN 5 Jakarta.',
       href: '/agenda',
-      cta: 'Lihat Agenda & Kabar',
+      cta: 'Lihat Informasi',
       icon: CalendarDays,
     },
     {
       number: '03',
-      title: 'Mentoring Studi & Karir',
+      title: 'Sinergi & Pemberdayaan Generasi',
       description:
-        'Menghubungkan siswa kelas XII dan alumni muda dengan kakak tingkat yang berkuliah atau berkarier di kampus dan industri tujuan.',
-      href: '/mentoring',
-      cta: 'Buka Pojok Mentoring',
+        'Mendorong alumni untuk turut berkontribusi membimbing adik kelas dan mendukung program sosial keumatan bersama almamater.',
+      href: '/pendataan',
+      cta: 'Daftarkan Kesediaan',
       icon: GraduationCap,
     },
   ];
@@ -124,21 +123,22 @@ export default async function HomePage() {
               serta dunia kerja.
             </p>
 
-            <div style={{ animationDelay: '260ms' }} className="animate-fade-up">
-              <QuickSearchBar />
-            </div>
-
             <div
-              style={{ animationDelay: '340ms' }}
-              className="mt-6 flex animate-fade-up flex-wrap items-center justify-center gap-4 text-xs text-white/80"
+              style={{ animationDelay: '260ms' }}
+              className="mt-8 flex animate-fade-up flex-col items-center justify-center gap-3 sm:flex-row"
             >
-              <span>Belum masuk direktori?</span>
               <Link
                 href="/pendataan"
-                className="group inline-flex items-center gap-1 font-semibold text-accent underline underline-offset-4 transition-colors hover:text-white"
+                className="group inline-flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-6 py-3.5 text-sm font-semibold text-[#111827] shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#b59344] active:scale-[0.98] sm:w-auto"
               >
-                Isi Formulir Pendataan (&lt; 2 menit)
-                <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+                Isi Pendataan Alumni (&lt; 2 menit)
+                <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+              </Link>
+              <Link
+                href="/agenda"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/10 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/20 active:scale-[0.98] sm:w-auto"
+              >
+                Lihat Informasi Terbaru
               </Link>
             </div>
           </div>

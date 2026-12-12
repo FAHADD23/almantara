@@ -38,7 +38,7 @@ export default function AdminLoginPage() {
   }
 
   return (
-    <div className="flex min-h-[70vh] items-center justify-center bg-surface/60 px-4 py-12">
+    <div className="flex min-h-[70vh] items-center justify-center bg-surface/60 px-4 pt-24 pb-12 sm:pt-28">
       <Card className="w-full max-w-md p-6 sm:p-8">
         <div className="text-center">
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-primary text-accent">

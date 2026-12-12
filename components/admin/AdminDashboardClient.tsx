@@ -101,7 +101,7 @@ export function AdminDashboardClient() {
   )}&year=${encodeURIComponent(yearFilter)}`;
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
+    <div className="mx-auto max-w-7xl px-4 pt-24 pb-10 sm:px-6 sm:pt-28 sm:pb-12 lg:px-8">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
           <span className="text-xs font-semibold uppercase tracking-wider text-secondary">

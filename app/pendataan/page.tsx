@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function PendataanPage() {
   return (
-    <div className="bg-surface/60 py-10 sm:py-14">
+    <div className="bg-surface/60 pt-24 pb-12 sm:pt-28 sm:pb-16">
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <div className="mb-8 text-center">
           <span className="inline-block rounded-full bg-primary/10 px-3.5 py-1 text-xs font-semibold text-primary">

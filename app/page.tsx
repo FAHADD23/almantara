@@ -97,7 +97,7 @@ export default async function HomePage() {
           }}
         />
 
-        <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+        <div className="relative mx-auto max-w-7xl px-4 pt-28 pb-16 sm:px-6 sm:pt-32 sm:pb-24 lg:px-8">
           <div className="mx-auto max-w-3xl text-center">
             <span className="inline-flex animate-fade-up items-center gap-2 rounded-full border border-accent/40 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-accent">
               Platform Resmi Ikatan Alumni MAN 5 Jakarta

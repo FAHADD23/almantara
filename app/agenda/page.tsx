@@ -29,7 +29,7 @@ export default async function AgendaPage() {
   const announcements = await fetchPublishedAnnouncements();
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
+    <div className="mx-auto max-w-5xl px-4 pt-24 pb-12 sm:px-6 sm:pt-28 sm:pb-14 lg:px-8">
       <div className="mb-8">
         <span className="text-xs font-semibold uppercase tracking-wider text-secondary">
           Papan Informasi Resmi

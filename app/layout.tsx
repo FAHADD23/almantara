@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     'Satu Akar, Ribuan Jejak. Wadah silaturahmi terpadu, direktori alumni terverifikasi, agenda reuni, dan pojok mentoring siswa MAN 5 Jakarta.',
   metadataBase: siteUrl ? new URL(siteUrl) : undefined,
   icons: {
-    icon: '/images/logo/logo-almantara.svg',
+    icon: '/images/logo/logo-almantara.png',
   },
 };
 

@@ -65,7 +65,7 @@ export function Footer() {
             </p>
             <div className="mt-4">
               <Link
-                href="/admin/login"
+                href="/admin"
                 className="inline-flex items-center text-xs font-medium text-white/75 underline decoration-white/30 underline-offset-4 hover:text-accent"
               >
                 Portal Verifikator / Admin

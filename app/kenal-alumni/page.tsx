@@ -4,7 +4,6 @@ import Link from 'next/link';
 import {
   BarChart3,
   MapPin,
-  ShieldCheck,
   Users,
   UserPlus,
   Briefcase,
@@ -84,23 +83,8 @@ export default async function KenalAlumniPage({
         </Link>
       </div>
 
-      {/* Privacy Notice */}
-      <div className="mt-6 flex items-start gap-3 rounded-2xl border border-primary/15 bg-surface p-4 text-xs leading-relaxed text-text-muted sm:text-sm">
-        <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
-        <div>
-          <span className="font-semibold text-primary">
-            Perlindungan Privasi Data Aktif:
-          </span>{' '}
-          Nomor WhatsApp, alamat rumah lengkap, dan alamat email pribadi alumni{' '}
-          <strong className="text-text-main">
-            disembunyikan sepenuhnya
-          </strong>{' '}
-          dan tidak pernah dikirim ke halaman publik.
-        </div>
-      </div>
-
       {/* Visual Analytics Summary */}
-      <div className="mt-6 grid gap-5 lg:grid-cols-3">
+      <div className="mt-8 grid gap-5 lg:grid-cols-3">
         {/* Sebaran Dekade Angkatan */}
         <Card className="p-5">
           <div className="flex items-center justify-between">

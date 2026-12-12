@@ -47,13 +47,19 @@ export function Navbar() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+                className={`relative px-3 py-2 text-sm font-medium transition-colors ${
                   active
-                    ? 'bg-white/15 text-accent'
-                    : 'text-white/90 hover:bg-white/10 hover:text-white'
+                    ? 'text-accent'
+                    : 'text-white/85 hover:text-accent'
                 }`}
               >
                 {item.label}
+                {active && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-3 bottom-0.5 h-0.5 rounded-full bg-accent"
+                  />
+                )}
               </Link>
             );
           })}

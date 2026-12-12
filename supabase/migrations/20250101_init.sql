@@ -143,3 +143,11 @@ USING (bucket_id = 'cohort-memories');
 CREATE POLICY "Public upload access for cohort-memories"
 ON storage.objects FOR INSERT
 WITH CHECK (bucket_id = 'cohort-memories');
+
+-- 8. GRANT TABLE & FUNCTION PERMISSIONS FOR API ROLES
+GRANT USAGE ON SCHEMA public TO anon, authenticated, service_role;
+GRANT SELECT, INSERT ON TABLE public.alumni_profiles TO anon, authenticated;
+GRANT SELECT ON TABLE public.announcements TO anon, authenticated;
+GRANT INSERT ON TABLE public.memory_submissions TO anon, authenticated;
+GRANT ALL ON TABLE public.alumni_profiles, public.announcements, public.memory_submissions TO service_role;
+GRANT EXECUTE ON FUNCTION public.get_almantara_stats() TO anon, authenticated, service_role;

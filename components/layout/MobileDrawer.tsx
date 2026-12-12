@@ -3,6 +3,7 @@
 import React, { useEffect } from 'react';
 import Link from 'next/link';
 import { X, ArrowRight } from 'lucide-react';
+import { AlmantaraLogo } from '@/components/ui/AlmantaraLogo';
 
 interface NavLinkItem {
   href: string;
@@ -36,21 +37,17 @@ export function MobileDrawer({
   return (
     <div className="fixed inset-0 z-50 md:hidden">
       <div
-        className="fixed inset-0 bg-black/40 backdrop-blur-sm"
+        className="fixed inset-0 animate-fade-in bg-black/40 backdrop-blur-sm"
         onClick={onClose}
         aria-hidden="true"
       />
       <nav
         aria-label="Navigasi seluler"
-        className="fixed inset-y-0 right-0 flex w-72 max-w-[85vw] flex-col bg-primary p-6 text-white shadow-2xl"
+        className="fixed inset-y-0 right-0 flex w-72 max-w-[85vw] animate-slide-in-right flex-col bg-primary p-6 text-white shadow-2xl"
       >
         <div className="flex items-center justify-between border-b border-white/15 pb-4">
           <div className="flex items-center gap-2.5">
-            <img
-              src="/logo-almantara.svg"
-              alt="Logo ALMANTARA"
-              className="h-8 w-8"
-            />
+            <AlmantaraLogo className="h-8 w-8" />
             <div className="leading-tight">
               <p className="font-display text-base font-bold tracking-wide">
                 ALMANTARA

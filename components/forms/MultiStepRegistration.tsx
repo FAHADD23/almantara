@@ -248,7 +248,7 @@ export function MultiStepRegistration() {
 
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
         {step === 1 && (
-          <div className="space-y-4">
+          <div className="animate-fade-up space-y-4">
             <Input
               label="Nama Lengkap (beserta gelar jika ada) *"
               placeholder="Contoh: Ahmad Fauzi, S.Kom."
@@ -322,7 +322,7 @@ export function MultiStepRegistration() {
         )}
 
         {step === 2 && (
-          <div className="space-y-4">
+          <div className="animate-fade-up space-y-4">
             <div className="space-y-1.5">
               <label
                 htmlFor="current_status"
@@ -372,7 +372,7 @@ export function MultiStepRegistration() {
         )}
 
         {step === 3 && (
-          <div className="space-y-4">
+          <div className="animate-fade-up space-y-4">
             <div className="flex items-start gap-3 rounded-xl border border-primary/15 bg-surface p-3.5 text-xs text-text-muted">
               <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
               <p>

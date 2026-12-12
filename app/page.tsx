@@ -100,34 +100,45 @@ export default async function HomePage() {
 
         <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
           <div className="mx-auto max-w-3xl text-center">
-            <span className="inline-flex items-center gap-2 rounded-full border border-accent/40 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-accent">
+            <span className="inline-flex animate-fade-up items-center gap-2 rounded-full border border-accent/40 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-accent">
               Platform Resmi Ikatan Alumni MAN 5 Jakarta
             </span>
 
-            <h1 className="mt-6 font-display text-3xl font-bold leading-tight tracking-tight text-white sm:text-5xl">
+            <h1
+              style={{ animationDelay: '90ms' }}
+              className="mt-6 animate-fade-up font-display text-3xl font-bold leading-tight tracking-tight text-white sm:text-5xl"
+            >
               Satu Akar, Ribuan Jejak.{' '}
               <span className="text-accent">
                 Jejaring Resmi Alumni MAN 5 Jakarta
               </span>
             </h1>
 
-            <p className="mt-5 text-base leading-relaxed text-white/85 sm:text-lg">
+            <p
+              style={{ animationDelay: '180ms' }}
+              className="mt-5 animate-fade-up text-base leading-relaxed text-white/85 sm:text-lg"
+            >
               Menghubungkan alumni lintas dekade kelulusan dalam satu basis data
               terverifikasi untuk mempererat ukhuwah, mengabarkan agenda
               madrasah, dan membimbing generasi penerus menuju perguruan tinggi
               serta dunia kerja.
             </p>
 
-            <QuickSearchBar />
+            <div style={{ animationDelay: '260ms' }} className="animate-fade-up">
+              <QuickSearchBar />
+            </div>
 
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-4 text-xs text-white/80">
+            <div
+              style={{ animationDelay: '340ms' }}
+              className="mt-6 flex animate-fade-up flex-wrap items-center justify-center gap-4 text-xs text-white/80"
+            >
               <span>Belum masuk direktori?</span>
               <Link
                 href="/pendataan"
-                className="inline-flex items-center gap-1 font-semibold text-accent underline underline-offset-4 hover:text-white"
+                className="group inline-flex items-center gap-1 font-semibold text-accent underline underline-offset-4 transition-colors hover:text-white"
               >
                 Isi Formulir Pendataan (&lt; 2 menit)
-                <ArrowRight className="h-3.5 w-3.5" />
+                <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
               </Link>
             </div>
           </div>
@@ -137,18 +148,21 @@ export default async function HomePage() {
       {/* Pita Statistik (Real-Time Impact Counter) */}
       <section className="relative z-10 mx-auto -mt-8 max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-          {statItems.map((item) => {
+          {statItems.map((item, idx) => {
             const Icon = item.icon;
             return (
               <Card
                 key={item.label}
-                className="border-primary/15 bg-white p-4 shadow-md sm:p-5"
+                className="animate-fade-up border-primary/15 bg-white p-4 shadow-md hover:-translate-y-1 hover:border-secondary/35 hover:shadow-lg sm:p-5"
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-xs font-medium text-text-muted">
                     {item.label}
                   </span>
-                  <Icon className="h-4 w-4 shrink-0 text-secondary" />
+                  <Icon
+                    className="h-4 w-4 shrink-0 text-secondary transition-transform duration-300"
+                    style={{ animationDelay: `${idx * 80}ms` }}
+                  />
                 </div>
                 <p className="mt-2 font-mono text-2xl font-bold tracking-tight text-primary sm:text-3xl">
                   <span className="border-b-2 border-accent pb-0.5">
@@ -179,14 +193,14 @@ export default async function HomePage() {
             return (
               <Card
                 key={pillar.number}
-                className="flex flex-col justify-between bg-white p-6 hover:border-secondary/40 hover:shadow-md"
+                className="group flex flex-col justify-between bg-white p-6 hover:-translate-y-1.5 hover:border-secondary/40 hover:shadow-lg"
               >
                 <div>
                   <div className="flex items-center justify-between">
                     <span className="font-mono text-sm font-bold text-accent">
                       {pillar.number}
                     </span>
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-surface text-primary">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-surface text-primary transition-all duration-300 group-hover:scale-110 group-hover:bg-primary group-hover:text-accent">
                       <Icon className="h-5 w-5" />
                     </div>
                   </div>
@@ -201,10 +215,10 @@ export default async function HomePage() {
                 <div className="mt-6 border-t border-gray-100 pt-4">
                   <Link
                     href={pillar.href}
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-secondary"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary transition-colors hover:text-secondary"
                   >
                     {pillar.cta}
-                    <ArrowRight className="h-4 w-4" />
+                    <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
                   </Link>
                 </div>
               </Card>

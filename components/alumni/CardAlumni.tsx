@@ -12,7 +12,7 @@ interface CardAlumniProps {
 
 export function CardAlumni({ alumni }: CardAlumniProps) {
   return (
-    <Card className="flex flex-col justify-between p-5 hover:border-secondary/40 hover:shadow-md">
+    <Card className="group flex flex-col justify-between p-5 hover:-translate-y-1.5 hover:border-secondary/40 hover:shadow-lg">
       <div>
         <div className="flex items-start gap-3.5">
           <AvatarFallback
@@ -71,10 +71,10 @@ export function CardAlumni({ alumni }: CardAlumniProps) {
 
         <Link
           href={`/direktori/${alumni.id}`}
-          className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:text-secondary"
+          className="inline-flex items-center gap-1 text-xs font-semibold text-primary transition-colors hover:text-secondary"
         >
           Lihat Profil
-          <ArrowUpRight className="h-3.5 w-3.5" />
+          <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </Link>
       </div>
     </Card>

@@ -1,0 +1,12 @@
+PANDUAN MENGGANTI LOGO ALMANTARA
+================================
+
+1. Masukkan file logo Anda ke folder ini:
+   public/images/logo/
+
+2. Jika file logo Anda berformat SVG:
+   - Timpa/ganti file `logo-almantara.svg` di folder ini dengan file SVG Anda.
+
+3. Jika file logo Anda berformat PNG / JPG / WebP (misal `logo-almantara.png`):
+   - Simpan file tersebut di folder ini (`public/images/logo/logo-almantara.png`).
+   - Lalu ubah `src` di file `components/ui/AlmantaraLogo.tsx` menjadi `/images/logo/logo-almantara.png`.

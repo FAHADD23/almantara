@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu } from 'lucide-react';
 import { MobileDrawer } from './MobileDrawer';
+import { AlmantaraLogo } from '@/components/ui/AlmantaraLogo';
 
 const NAV_LINKS = [
   { href: '/', label: 'Beranda' },
@@ -21,12 +22,8 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-40 border-b border-white/10 bg-primary text-white shadow-sm">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <Link href="/" className="flex items-center gap-3">
-          <img
-            src="/logo-almantara.svg"
-            alt="Logo Resmi ALMANTARA"
-            className="h-9 w-9 shrink-0"
-          />
+        <Link href="/" className="group flex items-center gap-3">
+          <AlmantaraLogo className="h-9 w-9" />
           <div className="leading-tight">
             <span className="block font-display text-lg font-bold tracking-wide text-white">
               ALMANTARA
@@ -65,7 +62,7 @@ export function Navbar() {
         <div className="flex items-center gap-3">
           <Link
             href="/pendataan"
-            className="hidden rounded-xl bg-accent px-4 py-2 text-sm font-semibold text-[#111827] shadow-sm transition-colors hover:bg-[#b59344] sm:inline-flex"
+            className="hidden rounded-xl bg-accent px-4 py-2 text-sm font-semibold text-[#111827] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#b59344] hover:shadow active:scale-[0.98] sm:inline-flex"
           >
             Daftar / Pendataan
           </Link>

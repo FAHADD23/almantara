@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import { AlmantaraLogo } from '@/components/ui/AlmantaraLogo';
 
 export function Footer() {
   return (
@@ -8,11 +9,7 @@ export function Footer() {
         <div className="grid gap-8 md:grid-cols-3">
           <div className="space-y-3">
             <div className="flex items-center gap-3">
-              <img
-                src="/logo-almantara.svg"
-                alt="Logo ALMANTARA"
-                className="h-9 w-9"
-              />
+              <AlmantaraLogo className="h-9 w-9" />
               <div>
                 <p className="font-display text-lg font-bold tracking-wide">
                   ALMANTARA

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" aria-label="Logo Resmi ALMANTARA">
+  <circle cx="32" cy="32" r="30" fill="#184C2C" stroke="#C6A454" stroke-width="2.5" />
+  <path d="M16 44C21 41.5 27 41.5 32 44C37 41.5 43 41.5 48 44V48C43 45.5 37 45.5 32 48C27 45.5 21 45.5 16 48V44Z" fill="#C6A454" />
+  <path d="M32 43V26" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" />
+  <path d="M32 39C28 39 25 41 23 42.5" stroke="#C6A454" stroke-width="1.6" stroke-linecap="round" />
+  <path d="M32 39C36 39 39 41 41 42.5" stroke="#C6A454" stroke-width="1.6" stroke-linecap="round" />
+  <path d="M32 33C26 31 22 26 22 21C26 21 30 24 32 28C34 24 38 21 42 21C42 26 38 31 32 33Z" fill="#3C7A47" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round" />
+  <path d="M37 13H28.5L27.5 19.5C29 18.5 31 18.3 32.8 18.7C35.4 19.3 37 21.4 36.5 23.8C36 26.2 33.6 27.6 30.8 27.3C29 27.1 27.4 26.3 26.5 25.2" stroke="#C6A454" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

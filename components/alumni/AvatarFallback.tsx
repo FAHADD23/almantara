@@ -57,7 +57,7 @@ export function AvatarFallback({
         fill={textColor}
         fontSize="22"
         fontWeight="700"
-        fontFamily="var(--font-plus-jakarta), sans-serif"
+        fontFamily="var(--font-poppins), sans-serif"
       >
         {initials}
       </text>

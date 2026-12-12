@@ -71,7 +71,7 @@ export function escapeCsvCell(value: unknown): string {
 /**
  * Generates graduation year options from 1995 to 2026 descending.
  */
-export function getGraduationYears(start = 1995, end = 2026): number[] {
+export function getGraduationYears(start = 1990, end = 2026): number[] {
   const years: number[] = [];
   for (let y = end; y >= start; y -= 1) {
     years.push(y);
@@ -94,3 +94,26 @@ export const CURRENT_STATUS_OPTIONS = [
   'Profesional / Wiraswasta',
   'Lainnya',
 ] as const;
+
+/**
+ * Ensures social_link never leaks emails, phone numbers, or WA-only notes publicly.
+ */
+export function sanitizePublicSocialLink(raw: string | null | undefined): string | null {
+  if (!raw) return null;
+  const trimmed = raw.trim();
+  if (!trimmed) return null;
+
+  // Block emails
+  if (/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/.test(trimmed)) {
+    return null;
+  }
+  // Block phone numbers (8+ digits)
+  if (/\d{8,}/.test(trimmed.replace(/[\s-]/g, ''))) {
+    return null;
+  }
+  const low = trimmed.toLowerCase();
+  if (['wa', 'whatsapp', 'watsapp', 'watsaf', 'hanya menggunakan wa', 'wa aja', 'iya', '0'].includes(low)) {
+    return null;
+  }
+  return trimmed;
+}

@@ -29,13 +29,13 @@ export default async function AlumniDetailPage({ params }: AlumniDetailPageProps
   }
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+    <div className="mx-auto max-w-4xl px-4 pt-24 pb-12 sm:px-6 sm:pt-28 sm:pb-16 lg:px-8">
       <Link
-        href="/direktori"
+        href="/kenal-alumni"
         className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:text-secondary"
       >
         <ArrowLeft className="h-4 w-4" />
-        Kembali ke Direktori
+        Kembali ke Kenal Alumni
       </Link>
 
       <Card className="mt-6 overflow-hidden border-primary/15">
@@ -122,15 +122,26 @@ export default async function AlumniDetailPage({ params }: AlumniDetailPageProps
             </h2>
 
             {alumni.social_link ? (
-              <a
-                href={alumni.social_link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl border border-primary/25 bg-surface px-4 py-2.5 text-sm font-semibold text-primary hover:bg-primary/5"
-              >
-                Kunjungi Profil Profesional / Sosial
-                <ExternalLink className="h-4 w-4" />
-              </a>
+              /^https?:\/\//i.test(alumni.social_link) ? (
+                <a
+                  href={alumni.social_link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-xl border border-primary/25 bg-surface px-4 py-2.5 text-sm font-semibold text-primary hover:bg-primary/5"
+                >
+                  Kunjungi Profil Profesional / Sosial
+                  <ExternalLink className="h-4 w-4" />
+                </a>
+              ) : (
+                <div className="rounded-xl border border-primary/20 bg-surface px-4 py-2.5 text-sm text-text-main">
+                  <span className="text-xs text-text-muted">
+                    Akun Sosial Media Publik:
+                  </span>
+                  <p className="mt-0.5 font-medium text-primary">
+                    {alumni.social_link}
+                  </p>
+                </div>
+              )
             ) : (
               <p className="text-sm text-text-muted">
                 Alumni belum menautkan profil media sosial publik.

@@ -37,6 +37,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/kenal-alumni" className="hover:text-accent">
+                  Dashboard Kenal Alumni
+                </Link>
+              </li>
+              <li>
                 <Link href="/pendataan" className="hover:text-accent">
                   Pendataan Alumni
                 </Link>

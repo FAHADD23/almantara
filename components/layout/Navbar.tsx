@@ -9,6 +9,7 @@ import { AlmantaraLogo } from '@/components/ui/AlmantaraLogo';
 
 const NAV_LINKS = [
   { href: '/', label: 'Beranda' },
+  { href: '/kenal-alumni', label: 'Kenal Alumni' },
   { href: '/pendataan', label: 'Pendataan Alumni' },
   { href: '/agenda', label: 'Informasi' },
 ];

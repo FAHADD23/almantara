@@ -1,0 +1,220 @@
+import React from 'react';
+import Link from 'next/link';
+import {
+  Users,
+  CalendarDays,
+  GraduationCap,
+  MapPin,
+  Building2,
+  ArrowRight,
+  ShieldCheck,
+} from 'lucide-react';
+import { fetchPublicStats } from '@/lib/supabase/data';
+import { QuickSearchBar } from '@/components/home/QuickSearchBar';
+import { MemoryArchiveBanner } from '@/components/home/MemoryArchiveBanner';
+import { Card } from '@/components/ui/Card';
+
+export const dynamic = 'force-dynamic';
+
+export default async function HomePage() {
+  const stats = await fetchPublicStats();
+
+  const cohortRangeLabel =
+    stats.min_year && stats.max_year
+      ? stats.min_year === stats.max_year
+        ? `${stats.min_year}`
+        : `${stats.min_year} – ${stats.max_year}`
+      : '1995 – 2026';
+
+  const statItems = [
+    {
+      label: 'Total Alumni Terdata',
+      value: stats.total_alumni.toLocaleString('id-ID'),
+      sub: 'Profil terverifikasi',
+      icon: Users,
+    },
+    {
+      label: 'Rentang Angkatan',
+      value: cohortRangeLabel,
+      sub: `${stats.total_cohorts} angkatan aktif`,
+      icon: CalendarDays,
+    },
+    {
+      label: 'Kampus & Instansi',
+      value: stats.total_institutions.toLocaleString('id-ID'),
+      sub: 'Afiliasi studi & karier',
+      icon: Building2,
+    },
+    {
+      label: 'Sebaran Wilayah',
+      value: stats.total_cities.toLocaleString('id-ID'),
+      sub: 'Kota & negara domisili',
+      icon: MapPin,
+    },
+  ];
+
+  const pillars = [
+    {
+      number: '01',
+      title: 'Direktori & Jejaring Terverifikasi',
+      description:
+        'Menemukan teman seangkatan, menelusuri jejaring lintas generasi, dan memperluas relasi profesional dengan perlindungan privasi bertingkat.',
+      href: '/direktori',
+      cta: 'Telusuri Direktori',
+      icon: ShieldCheck,
+    },
+    {
+      number: '02',
+      title: 'Agenda & Reuni Berkala',
+      description:
+        'Pusat informasi pertemuan angkatan, musyawarah ikatan, kabar terbaru madrasah, serta silaturahmi akbar keluarga besar MAN 5 Jakarta.',
+      href: '/agenda',
+      cta: 'Lihat Agenda & Kabar',
+      icon: CalendarDays,
+    },
+    {
+      number: '03',
+      title: 'Mentoring Studi & Karir',
+      description:
+        'Menghubungkan siswa kelas XII dan alumni muda dengan kakak tingkat yang berkuliah atau berkarier di kampus dan industri tujuan.',
+      href: '/mentoring',
+      cta: 'Buka Pojok Mentoring',
+      icon: GraduationCap,
+    },
+  ];
+
+  return (
+    <div>
+      {/* Hero Section */}
+      <section className="relative overflow-hidden bg-primary text-white">
+        {/* Vector Watermark Pattern (opacity 5-8%) */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-[0.07]"
+          style={{
+            backgroundImage: "url('/patterns/watermark-almantara.svg')",
+            backgroundSize: '160px 160px',
+            backgroundRepeat: 'repeat',
+          }}
+        />
+
+        <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+          <div className="mx-auto max-w-3xl text-center">
+            <span className="inline-flex items-center gap-2 rounded-full border border-accent/40 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-accent">
+              Platform Resmi Ikatan Alumni MAN 5 Jakarta
+            </span>
+
+            <h1 className="mt-6 font-display text-3xl font-bold leading-tight tracking-tight text-white sm:text-5xl">
+              Satu Akar, Ribuan Jejak.{' '}
+              <span className="text-accent">
+                Jejaring Resmi Alumni MAN 5 Jakarta
+              </span>
+            </h1>
+
+            <p className="mt-5 text-base leading-relaxed text-white/85 sm:text-lg">
+              Menghubungkan alumni lintas dekade kelulusan dalam satu basis data
+              terverifikasi untuk mempererat ukhuwah, mengabarkan agenda
+              madrasah, dan membimbing generasi penerus menuju perguruan tinggi
+              serta dunia kerja.
+            </p>
+
+            <QuickSearchBar />
+
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-4 text-xs text-white/80">
+              <span>Belum masuk direktori?</span>
+              <Link
+                href="/pendataan"
+                className="inline-flex items-center gap-1 font-semibold text-accent underline underline-offset-4 hover:text-white"
+              >
+                Isi Formulir Pendataan (&lt; 2 menit)
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Pita Statistik (Real-Time Impact Counter) */}
+      <section className="relative z-10 mx-auto -mt-8 max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+          {statItems.map((item) => {
+            const Icon = item.icon;
+            return (
+              <Card
+                key={item.label}
+                className="border-primary/15 bg-white p-4 shadow-md sm:p-5"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-medium text-text-muted">
+                    {item.label}
+                  </span>
+                  <Icon className="h-4 w-4 shrink-0 text-secondary" />
+                </div>
+                <p className="mt-2 font-mono text-2xl font-bold tracking-tight text-primary sm:text-3xl">
+                  <span className="border-b-2 border-accent pb-0.5">
+                    {item.value}
+                  </span>
+                </p>
+                <p className="mt-2 text-xs text-text-muted">{item.sub}</p>
+              </Card>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Tiga Pilar Program ALMANTARA */}
+      <section className="mx-auto max-w-7xl px-4 pt-16 pb-6 sm:px-6 lg:px-8">
+        <div className="max-w-2xl">
+          <p className="text-xs font-semibold uppercase tracking-wider text-secondary">
+            Tiga Pilar Program
+          </p>
+          <h2 className="mt-2 font-display text-2xl font-bold text-primary sm:text-3xl">
+            Sinergi Alumni untuk Madrasah &amp; Generasi Penerus
+          </h2>
+        </div>
+
+        <div className="mt-8 grid gap-6 md:grid-cols-3">
+          {pillars.map((pillar) => {
+            const Icon = pillar.icon;
+            return (
+              <Card
+                key={pillar.number}
+                className="flex flex-col justify-between bg-white p-6 hover:border-secondary/40 hover:shadow-md"
+              >
+                <div>
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono text-sm font-bold text-accent">
+                      {pillar.number}
+                    </span>
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-surface text-primary">
+                      <Icon className="h-5 w-5" />
+                    </div>
+                  </div>
+                  <h3 className="mt-4 font-display text-xl font-bold text-text-main">
+                    {pillar.title}
+                  </h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-text-muted">
+                    {pillar.description}
+                  </p>
+                </div>
+
+                <div className="mt-6 border-t border-gray-100 pt-4">
+                  <Link
+                    href={pillar.href}
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-secondary"
+                  >
+                    {pillar.cta}
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                </div>
+              </Card>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Banner Kontribusi Arsip Angkatan */}
+      <MemoryArchiveBanner />
+    </div>
+  );
+}

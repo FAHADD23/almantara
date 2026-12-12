@@ -1,0 +1,25 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-primary: #184C2C;
+  --color-secondary: #3C7A47;
+  --color-accent: #C6A454;
+  --color-surface: #F7F9F7;
+  --color-bg: #FFFFFF;
+  --color-text-main: #111827;
+  --color-text-muted: #4B5563;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text-main);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}

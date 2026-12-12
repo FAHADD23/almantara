@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160" fill="none">
+  <g stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Simpul ikatan simetris -->
+    <circle cx="80" cy="80" r="36" stroke-dasharray="4 6" />
+    <path d="M44 80C44 60 60 44 80 44C100 44 116 60 116 80C116 100 100 116 80 116C60 116 44 100 44 80Z" />
+    <!-- Dahan pohon & daun simetris -->
+    <path d="M80 112V48" />
+    <path d="M80 92C68 88 60 78 60 66C70 66 76 72 80 82C84 72 90 66 100 66C100 78 92 88 80 92Z" />
+    <!-- Buku terbuka -->
+    <path d="M56 112C64 108 72 108 80 112C88 108 96 108 104 112" />
+    <!-- Stilasi angka 5 madrasah di sudut -->
+    <path d="M24 16H14L13 24C15 23 18 23 20 24C23 25 24 28 23 31C22 34 19 35 16 35C14 35 12 34 11 32" />
+    <path d="M144 132H134L133 140C135 139 138 139 140 140C143 141 144 144 143 147C142 150 139 151 136 151C134 151 132 150 131 148" />
+  </g>
+</svg>
